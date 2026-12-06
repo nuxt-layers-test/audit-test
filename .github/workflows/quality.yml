@@ -21,3 +21,15 @@ jobs:
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm check:composition
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm test:headless
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm build
+      - name: Development HTTP boundary smoke (no database credentials)
+        shell: bash
+        run: |
+          npm exec --yes --package=corepack@0.36.0 -- corepack pnpm dev:session
+          npm exec --yes --package=corepack@0.36.0 -- corepack pnpm dev > "$RUNNER_TEMP/audit-dev.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; tail -n 100 "$RUNNER_TEMP/audit-dev.log"' EXIT
+          for i in $(seq 1 90); do
+            if curl --silent --fail --max-time 3 http://127.0.0.1:3101/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node --test tests/startup.test.mjs
