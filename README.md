@@ -11,3 +11,5 @@ Start Docker Desktop and verify the infrastructure consumer contract. Provision 
 The root headless suite checks package absence of framework imports and fails closed without persistence. Browser tests use real PostgreSQL-backed evidence, axe light/dark and responsive reflow. Manually review visual parity with Logging. DB-01 mandatory; this isolated fixture does not claim qualified time. Application integration separately exercises UTC-01. No production IAM, legal policy, external provider or production assurance is asserted.
 
 For manual viewing, use the automated browser test or a locally authorised browser session; no credential is persisted in browser storage. Do not put the token in a URL or share it.
+
+The generic local host Vite CSS sourcemap compatibility hook matches the application-test-template reference; it is excluded from the Audit-specific composition measurement and does not alter Audit or Theme Manager behaviour.
