@@ -2,7 +2,7 @@
 
 Independent consumer verification for [Audit](https://github.com/nuxt-layers/audit). AI-driven development follows the [governing protocol](https://github.com/nuxt-layers/architecture/blob/master/CONTRIBUTING.md). Consume only the root Audit CONTRACT.md and packaged public exports; no provider source checkout or private imports.
 
-Candidate pin: c5a9f1a0e0240c6fc1cadb213245278f2ee6f247. Temporary for independent acceptance; never merge this pin until reconciled to accepted Audit master.
+Accepted Audit master pin: 97334f8946d96a15a15b29e2c8cbc353c209a68a (squash-merged PR #1). The accepted tree is identical to the independently verified candidate. Rerun affected acceptance against this resolved revision.
 
 ## Local verification
 
@@ -10,6 +10,6 @@ Start Docker Desktop and verify the infrastructure consumer contract. Provision 
 
 The root headless suite checks package absence of framework imports and fails closed without persistence. Browser tests use real PostgreSQL-backed evidence, axe light/dark and responsive reflow. Manually review visual parity with Logging. DB-01 mandatory; this isolated fixture does not claim qualified time. Application integration separately exercises UTC-01. No production IAM, legal policy, external provider or production assurance is asserted.
 
-For manual visual review, run `pnpm dev:review` in a second terminal while the loopback development server is ready. It opens a temporary headed Edge context and injects the synthetic credential only into the local Audit API requests. Close the review window to finish. No credential is persisted in browser storage or exposed in a URL.
+For optional authenticated manual visual review, run `pnpm dev:review` in a second terminal while the loopback development server is ready. It opens a temporary headed Edge context and injects the synthetic credential only into the local Audit API requests. Close the review window to finish. No credential is persisted in browser storage or exposed in a URL.
 
 The generic local host Vite CSS sourcemap compatibility hook matches the application-test-template reference; it is excluded from the Audit-specific composition measurement and does not alter Audit or Theme Manager behaviour.
