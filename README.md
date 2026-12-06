@@ -2,7 +2,7 @@
 
 Independent consumer verification for [Audit](https://github.com/nuxt-layers/audit). AI-driven development follows the [governing protocol](https://github.com/nuxt-layers/architecture/blob/master/CONTRIBUTING.md). Consume only the root Audit CONTRACT.md and packaged public exports; no provider source checkout or private imports.
 
-Candidate pin: 181b12d0bdb1e71ba3fd5545507f56d727df8a58. Temporary for independent acceptance; never merge this pin until reconciled to accepted Audit master.
+Candidate pin: aa66c62ac815047d333c3e9ca4fe232e512d825e. Temporary for independent acceptance; never merge this pin until reconciled to accepted Audit master.
 
 ## Local verification
 
