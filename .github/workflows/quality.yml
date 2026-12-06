@@ -21,7 +21,8 @@ jobs:
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm check:composition
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm test:headless
       - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm build
-      - name: Development HTTP boundary smoke (no database credentials)
+      - run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm exec playwright install --with-deps chromium
+      - name: Development HTTP and browser rendering smoke (no database credentials)
         shell: bash
         run: |
           npm exec --yes --package=corepack@0.36.0 -- corepack pnpm dev:session
@@ -29,3 +30,4 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true; tail -n 100 "$RUNNER_TEMP/audit-dev.log"' EXIT
           node --env-file=.env.audit-test --test tests/startup.test.mjs
+          node --test tests/render-smoke.test.mjs
