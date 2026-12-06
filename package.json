@@ -22,7 +22,7 @@
     "dev:review": "node --env-file=.env.audit-test scripts/review.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/audit": "github:nuxt-layers/audit#aa66c62ac815047d333c3e9ca4fe232e512d825e",
+    "@nuxt-layers/audit": "github:nuxt-layers/audit#c5a9f1a0e0240c6fc1cadb213245278f2ee6f247",
     "@nuxt-layers/ui": "github:nuxt-layers/ui#026bf19005e86bcf1496d7839c16570713aee17c",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#0decbacb1c8566ab4e1f9d0b784a27bf4c47115e",
     "@nuxt-layers/error-normalisation": "github:nuxt-layers/error-normalisation#0f9b3c3eb33f63113232e470ea3c896a07037191",
