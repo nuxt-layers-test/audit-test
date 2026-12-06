@@ -18,10 +18,11 @@
     "test:headless": "node --test tests/headless.test.mjs",
     "test:postgres": "node --test tests/postgres.test.mjs",
     "test:http": "node --env-file=.env.audit-test --test tests/http.test.mjs",
-    "dev:session": "node scripts/init-local-session.mjs"
+    "dev:session": "node scripts/init-local-session.mjs",
+    "dev:review": "node --env-file=.env.audit-test scripts/review.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/audit": "github:nuxt-layers/audit#c7cce20a7244eee141444763d51568bb73c41e89",
+    "@nuxt-layers/audit": "github:nuxt-layers/audit#181b12d0bdb1e71ba3fd5545507f56d727df8a58",
     "@nuxt-layers/ui": "github:nuxt-layers/ui#026bf19005e86bcf1496d7839c16570713aee17c",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#0decbacb1c8566ab4e1f9d0b784a27bf4c47115e",
     "@nuxt-layers/error-normalisation": "github:nuxt-layers/error-normalisation#0f9b3c3eb33f63113232e470ea3c896a07037191",
