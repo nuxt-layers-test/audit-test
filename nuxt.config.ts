@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
- compatibilityDate:'2025-07-15', devtools:{enabled:false}, ssr:false,
+ compatibilityDate:'2025-07-15', devtools:{enabled:false}, pages:true, ssr:false,
  extends:['@nuxt-layers/theme-manager','@nuxt-layers/ui','@nuxt-layers/audit/nuxt'],
  css:['~/assets/css/acceptance.css'], app:{head:{htmlAttrs:{lang:'en-GB',dir:'ltr'}}},
   // Nuxt's serial builders add the legacy option after assembling Vite configuration.

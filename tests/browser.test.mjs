@@ -11,7 +11,8 @@ test('independent optional Nuxt consumer uses real Audit evidence and accessible
  try{for(const scheme of ['light','dark']){
   const ctx=await browser.newContext({colorScheme:scheme,viewport:{width:1280,height:900},extraHTTPHeaders:{'x-audit-test-token':token}})
   try{
-   const page=await ctx.newPage();await page.goto(origin);await page.getByRole('heading',{name:'Audit',exact:true}).waitFor()
+   const page=await ctx.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});page.on('response',res=>{if(res.status()>=400)errors.push('HTTP '+res.status()+' '+new URL(res.url()).pathname)})
+   try{const response=await page.goto(origin);assert.equal(response?.status(),200);await page.getByRole('heading',{name:'Audit',exact:true}).waitFor()}catch(error){throw new Error('Audit page failed to render: '+JSON.stringify({errors,body:(await page.locator('body').innerText()).slice(0,1500)}),{cause:error})}
    await page.evaluate(mode=>document.documentElement.classList.toggle('dark',mode==='dark'),scheme)
    await page.getByRole('button',{name:'Evidence',exact:true}).click();await page.getByRole('button',{name:'Apply filters'}).click()
    await page.getByRole('table',{name:'Evidence'}).getByRole('cell',{name:'fixture.event',exact:true}).first().waitFor()
