@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises'
-const files=['nuxt.config.ts','app/app.vue','app/assets/css/acceptance.css','scripts/pool.mjs','server/utils/audit.ts','server/api/audit.post.ts']
+const files=['nuxt.config.ts','app/app.vue','app/assets/css/acceptance.css','server/utils/pool.mjs','server/utils/audit.ts','server/api/audit.post.ts']
 // The application-template Vite compatibility plugin is generic host toolchain setup,
 // not Audit-specific composition. Exclude only that verified named block.
 const genericVite=/^  \/\/ Nuxt's serial builders[^\n]*\n  \/\/ Vite's mutable config hook[^\n]*\n  vite: \{\n    plugins: \[\{\n      name: 'test-host-css-sourcemap-compatibility',[\s\S]*?\n    \}\],\n  \},\n/m

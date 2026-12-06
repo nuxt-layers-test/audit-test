@@ -6,6 +6,5 @@ export default defineEventHandler(async event=>{
  if(!/^application\/json(?:\s*;|$)/i.test(getRequestHeader(event,'content-type')??''))throw createError({statusCode:415});const length=Number(getRequestHeader(event,'content-length'));if(!Number.isSafeInteger(length)||length<1||length>16384)throw createError({statusCode:413})
  const raw=await readRawBody(event);if(!raw||Buffer.byteLength(raw)>16384)throw createError({statusCode:413})
  let body;try{body=JSON.parse(raw)}catch{throw createError({statusCode:400})}
- if(body?.operation==='fixture'&&Object.keys(body).length===1)return seed()
- return operation(body)
+ try{return await (body?.operation==='fixture'&&Object.keys(body).length===1?seed():operation(body))}catch{return {status:'unavailable',code:'AUDIT_UNAVAILABLE'}}
 })

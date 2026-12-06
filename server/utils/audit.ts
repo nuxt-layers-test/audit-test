@@ -1,7 +1,7 @@
 import {createAudit} from '@nuxt-layers/audit'
 import type {Caller,Producer} from '@nuxt-layers/audit'
 import {createAuditOperator} from '@nuxt-layers/audit/operator-server'
-import {pool} from '../../scripts/pool.mjs'
+import {pool} from './pool.mjs'
 const source='audit-test',caller:Caller={tenantId:'audit-test-fixture',subjectId:'fixture-operator',assurance:{synthetic:true}}
 const producer:Producer={...caller,source,actorKind:'human'}
 const readers=new Set(['audit.health','audit.query','audit.detail','audit.verify','audit.coverage','audit.catalogue','audit.review.read','audit.attest','audit.export','audit.review','audit.preserve','audit.submit'])
