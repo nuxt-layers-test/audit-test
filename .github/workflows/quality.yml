@@ -28,8 +28,4 @@ jobs:
           npm exec --yes --package=corepack@0.36.0 -- corepack pnpm dev > "$RUNNER_TEMP/audit-dev.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; tail -n 100 "$RUNNER_TEMP/audit-dev.log"' EXIT
-          for i in $(seq 1 90); do
-            if curl --silent --max-time 3 -o /dev/null http://127.0.0.1:3101/; then break; fi
-            sleep 1
-          done
           node --env-file=.env.audit-test --test tests/startup.test.mjs
