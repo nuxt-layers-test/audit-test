@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 const origin='http://127.0.0.1:3101',token=process.env.AUDIT_ACCEPTANCE_TOKEN
 assert.match(token??'',/^[a-f0-9]{64}$/)
-const post=async(headers={})=>fetch(origin+'/api/audit',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:'{"operation":"fixture"}'})
+const post=async(headers={})=>fetch(origin+'/api/audit-fixture',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:'{"operation":"fixture"}'})
 async function ready(){
  for(let attempt=0;attempt<90;attempt++){
   try{const response=await post();if(response.status!==503)return response;await response.body?.cancel()}catch(error){if(attempt===89)throw error}

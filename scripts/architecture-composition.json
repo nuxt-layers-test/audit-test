@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "name": "audit",
+      "complete": false,
+      "entries": [
+        {
+          "path": "package.json",
+          "match": "\"@nuxt-layers/audit\":"
+        },
+        {
+          "path": "nuxt.config.ts",
+          "match": "extends:"
+        },
+        {
+          "path": "app/assets/css/acceptance.css",
+          "match": "@source"
+        },
+        {
+          "path": "app/pages/index.vue"
+        },
+        {
+          "path": "server/utils/audit.ts"
+        },
+        {
+          "path": "server/utils/pool.mjs"
+        },
+        {
+          "path": "server/api/audit.post.ts"
+        },
+        {
+          "path": "scripts/migrate.mjs"
+        },
+        {
+          "path": "scripts/pool.mjs"
+        }
+      ]
+    }
+  ]
+}
