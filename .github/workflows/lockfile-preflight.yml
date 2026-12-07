@@ -39,6 +39,8 @@ jobs:
           fi
       - name: Verify frozen installation
         run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm install --frozen-lockfile
+      - name: Verify canonical toolchain
+        run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm toolchain:verify
       - name: Typecheck
         run: npm exec --yes --package=corepack@0.36.0 -- corepack pnpm typecheck
       - name: Build
