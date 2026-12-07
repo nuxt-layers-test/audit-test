@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 const origin='http://127.0.0.1:3101',token=process.env.AUDIT_ACCEPTANCE_TOKEN,source='audit-test'
 assert.match(token??'',/^[a-f0-9]{64}$/)
-async function call(body,headers={}){const res=await fetch(origin+(body.operation==='fixture'?'/api/audit-fixture':'/api/audit')),{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','x-audit-test-token':token,...headers},body:JSON.stringify(body)});return {http:res.status,body:await res.json()}}
+async function call(body,headers={}){const res=await fetch(origin+(body.operation==='fixture'?'/api/audit-fixture':'/api/audit'),{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','x-audit-test-token':token,...headers},body:JSON.stringify(body)});return {http:res.status,body:await res.json()}}
 test('durable real-provider intake, query and protected controls',async()=>{
  const fixture=await call({operation:'fixture'});assert.equal(fixture.body.status,'accepted')
  const evidenceId=fixture.body.evidenceId
