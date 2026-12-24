@@ -1,10 +1,9 @@
-import {operation,seed} from '../utils/audit'
-export default defineEventHandler(async event=>{
- setResponseHeader(event,'Cache-Control','private, no-store')
- const token=process.env.AUDIT_ACCEPTANCE_TOKEN,peer=getRequestIP(event,{xForwardedFor:false})
- if(process.env.NODE_ENV!=='development'||getRequestHeader(event,'host')!=='127.0.0.1:3101'||(peer&&!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(peer))||getRequestHeader(event,'origin')!=='http://127.0.0.1:3101'||!token||!/^[a-f0-9]{64}$/.test(token)||getRequestHeader(event,'x-audit-test-token')!==token)throw createError({statusCode:403})
- if(!/^application\/json(?:\s*;|$)/i.test(getRequestHeader(event,'content-type')??''))throw createError({statusCode:415});const length=Number(getRequestHeader(event,'content-length'));if(!Number.isSafeInteger(length)||length<1||length>16384)throw createError({statusCode:413})
- const raw=await readRawBody(event);if(!raw||Buffer.byteLength(raw)>16384)throw createError({statusCode:413})
- let body;try{body=JSON.parse(raw)}catch{throw createError({statusCode:400})}
- try{return await (body?.operation==='fixture'&&Object.keys(body).length===1?seed():operation(body))}catch{return {status:'unavailable',code:'AUDIT_UNAVAILABLE'}}
+import {createAuditOperatorHttp} from '@nuxt-layers/audit/operator-server'
+import {operation} from '../utils/audit'
+import {requireAuditTestAccess} from '../utils/acceptance-auth'
+type Event=Parameters<typeof getRequestHeader>[0]
+const handle=createAuditOperatorHttp<Event>({
+ operator:(_,request)=>operation(request),guard:requireAuditTestAccess,getHeader:getRequestHeader,
+ async readRawBody(event,maxBytes){const chunks:Buffer[]=[];let size=0;for await(const part of event.node.req){const chunk=Buffer.from(part);size+=chunk.length;if(size>maxBytes)throw Error('Body limit exceeded');chunks.push(chunk)}return Buffer.concat(chunks).toString('utf8')}
 })
+export default defineEventHandler(async event=>{const response=await handle(event);setResponseStatus(event,response.statusCode);return response.body})

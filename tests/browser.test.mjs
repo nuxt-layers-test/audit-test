@@ -5,8 +5,8 @@ import AxeBuilder from '@axe-core/playwright'
 const origin='http://127.0.0.1:3101',token=process.env.AUDIT_ACCEPTANCE_TOKEN
 assert.match(token??'',/^[a-f0-9]{64}$/)
 test('independent optional Nuxt consumer uses real Audit evidence and accessible responsive views',{timeout:180000},async()=>{
- const seeded=await fetch(origin+'/api/audit',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','x-audit-test-token':token},body:JSON.stringify({operation:'fixture'})});assert.equal((await seeded.json()).status,'accepted')
- const denied=await fetch(origin+'/api/audit',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"operation":"fixture"}'});assert.equal(denied.status,403)
+ const seeded=await fetch(origin+'/api/audit-fixture',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','x-audit-test-token':token},body:JSON.stringify({operation:'fixture'})});assert.equal((await seeded.json()).status,'accepted')
+ const denied=await fetch(origin+'/api/audit-fixture',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{"operation":"fixture"}'});assert.equal(denied.status,403)
  const browser=await chromium.launch({channel:'msedge'})
  try{for(const scheme of ['light','dark']){
   const ctx=await browser.newContext({colorScheme:scheme,viewport:{width:1280,height:900},extraHTTPHeaders:{'x-audit-test-token':token}})
