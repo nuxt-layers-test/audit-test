@@ -40,7 +40,7 @@
     "@types/pg": "^8.23.1",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "@axe-core/playwright": "4.10.2",
     "@nuxt-layers-test/development-tools": "github:nuxt-layers-test/development-tools#master"
   },
