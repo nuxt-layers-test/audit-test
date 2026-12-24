@@ -26,7 +26,7 @@
     "report:architecture": "development-tools architecture report"
   },
   "dependencies": {
-    "@nuxt-layers/audit": "github:nuxt-layers/audit#7686607c919b4db451aabd7055c0a1b28cbf80c6",
+    "@nuxt-layers/audit": "github:nuxt-layers/audit#85d6bd0790b8cd874982a32280b33e92c53368f4",
     "@nuxt-layers/ui": "github:nuxt-layers/ui#026bf19005e86bcf1496d7839c16570713aee17c",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#0decbacb1c8566ab4e1f9d0b784a27bf4c47115e",
     "@nuxt-layers/error-normalisation": "github:nuxt-layers/error-normalisation#0f9b3c3eb33f63113232e470ea3c896a07037191",
